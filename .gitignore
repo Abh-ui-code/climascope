@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Node / Next
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+# Env and local data
+.env
+.env.local
+*.db
+*.db-wal
+*.db-shm
+# Large data: raw downloads and generated layers are rebuilt with `make data` / `make pipeline`
+data/raw
+data/raw/
+data/layers/
+data/*.db
+# E2E output
+web/e2e/shots/
+.DS_Store

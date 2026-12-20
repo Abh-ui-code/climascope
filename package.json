@@ -1,0 +1,14 @@
+{
+  "name": "climascope-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ClimaScope - physical climate risk platform (flood, heat, cyclone, drought) with IFRS S2 reporting. Monorepo root.",
+  "workspaces": ["web/apps/*"],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=@climascope/app",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "engines": { "node": ">=20" }
+}

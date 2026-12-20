@@ -1,0 +1,3 @@
+-r base.txt
+numba>=0.60
+netCDF4>=1.7

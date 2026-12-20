@@ -1,0 +1,106 @@
+@import "maplibre-gl/dist/maplibre-gl.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --background: 150 22% 96.5%;
+    --foreground: 193 48% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 193 48% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 193 48% 11%;
+    --primary: 186 84% 27%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 186 45% 93%;
+    --secondary: 160 16% 93%;
+    --secondary-foreground: 193 48% 14%;
+    --muted: 160 16% 93%;
+    --muted-foreground: 192 12% 38%;
+    --accent: 186 40% 92%;
+    --accent-foreground: 193 60% 16%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 170 14% 87%;
+    --input: 170 14% 84%;
+    --ring: 186 84% 32%;
+    --radius: 0.75rem;
+    --sidebar: 193 52% 10%;
+    --sidebar-foreground: 160 20% 88%;
+    --sidebar-border: 193 30% 18%;
+    /* risk scale: 1 low ... 5 very high (always paired with a text label) */
+    --risk-1: 168 46% 40%;
+    --risk-2: 80 48% 50%;
+    --risk-3: 42 88% 58%;
+    --risk-4: 24 82% 54%;
+    --risk-5: 355 62% 47%;
+  }
+  .dark {
+    color-scheme: dark;
+    --background: 194 42% 6%;
+    --foreground: 160 20% 94%;
+    --card: 194 34% 9%;
+    --card-foreground: 160 20% 94%;
+    --popover: 194 36% 8%;
+    --popover-foreground: 160 20% 94%;
+    --primary: 184 66% 46%;
+    --primary-foreground: 194 60% 7%;
+    --primary-soft: 190 40% 14%;
+    --secondary: 194 24% 15%;
+    --secondary-foreground: 160 20% 92%;
+    --muted: 194 24% 14%;
+    --muted-foreground: 180 10% 62%;
+    --accent: 190 34% 17%;
+    --accent-foreground: 160 20% 94%;
+    --destructive: 0 68% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 194 22% 19%;
+    --input: 194 22% 22%;
+    --ring: 184 66% 46%;
+    --sidebar: 194 50% 5%;
+    --sidebar-foreground: 160 18% 84%;
+    --sidebar-border: 194 30% 14%;
+    --risk-1: 168 42% 46%;
+    --risk-2: 80 44% 54%;
+    --risk-3: 42 82% 60%;
+    --risk-4: 24 80% 58%;
+    --risk-5: 355 66% 56%;
+  }
+  * { @apply border-border; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01", "tnum" 0;
+    background-image: radial-gradient(1200px 500px at 85% -10%, hsl(var(--primary) / 0.07), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3 { letter-spacing: -0.02em; }
+  ::selection { background: hsl(var(--primary) / 0.22); }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; border-radius: 6px; }
+}
+
+@layer components {
+  .tabular { font-variant-numeric: tabular-nums; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground; }
+  .card-surface { @apply rounded-xl border bg-card text-card-foreground shadow-card; }
+  .skeleton { @apply relative overflow-hidden rounded-md bg-muted; }
+  .skeleton::after { content: ""; @apply absolute inset-0 -translate-x-full animate-shimmer; background: linear-gradient(90deg, transparent, hsl(var(--foreground) / 0.06), transparent); }
+}
+
+/* MapLibre theming */
+.maplibregl-ctrl-group { @apply !rounded-lg !border !bg-card !shadow-card; }
+.maplibregl-ctrl-group button { @apply !bg-transparent; }
+.dark .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1) hue-rotate(180deg); }
+.maplibregl-popup-content { @apply !rounded-xl !border !bg-popover !p-0 !text-popover-foreground !shadow-pop; }
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip { border-top-color: hsl(var(--popover)) !important; }
+.maplibregl-popup-anchor-top .maplibregl-popup-tip { border-bottom-color: hsl(var(--popover)) !important; }
+.maplibregl-ctrl-attrib { @apply !bg-card/80 !text-[10px] !text-muted-foreground; }
+.maplibregl-ctrl-attrib a { @apply !text-muted-foreground; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@media print { aside, header, .no-print { display: none !important; } }
