@@ -23,6 +23,9 @@ make seed         # demo login: demo@climascope.test / demo-password-1, with a s
 make dev          # API on :8100 and website on :3100, together
 ```
 
+To skip `make data` and `make pipeline`, run `make layers` instead: it downloads the prebuilt hazard layers from the
+[data release](https://github.com/Abh-ui-code/climascope/releases/tag/data-v1.0.0).
+
 Open **http://demo.localhost:3100** (the demo workspace) and sign in. Opening http://localhost:3100 sends you to http://app.localhost:3100/login, which signs you in and forwards you to your workspace's own address. Browsers resolve `*.localhost` to your machine, so no hosts-file changes are needed. `make help` lists every target;
 the names follow the crediqs Makefile: `setup`, `dev`, `backend`, `frontend`, `prod`, `build`, `install`, `clean`, `test`, `lint`, `db-reset`, `shell`.
 

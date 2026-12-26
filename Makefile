@@ -25,6 +25,7 @@ help:
 	@echo "    setup                One-time: venv, packages, .env files, database (scripts/setup.sh)"
 	@echo "    data                 Download the open datasets into data/raw (resumable, ~10 GB)"
 	@echo "    pipeline             Build the hazard layers in data/layers from data/raw"
+	@echo "    layers               Download the prebuilt hazard layers (instead of data + pipeline)"
 	@echo "    seed                 Demo workspace + sample portfolio (demo@climascope.test / demo-password-1)"
 	@echo ""
 	@echo "  Development"
@@ -70,6 +71,10 @@ pipeline:
 	cd backend && .venv/bin/python -m app.pipeline.build_gazetteer
 	cd backend && .venv/bin/python -m app.pipeline.build_cyclone
 	cd backend && .venv/bin/python -m app.pipeline.build_heat
+
+.PHONY: layers
+layers:
+	@bash scripts/get_layers.sh
 
 .PHONY: seed
 seed:
